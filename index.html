@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amila Asiri | Creative Web Developer</title>
+  <meta name="description" content="Amila Asiri — Creative Web Developer building modern, responsive and interactive websites with HTML, CSS and JavaScript." />
+  <meta name="keywords" content="Amila Asiri, Web Developer, Frontend Developer, Portfolio, HTML, CSS, JavaScript" />
+  <meta name="author" content="Amila Asiri" />
+  <meta property="og:title" content="Amila Asiri | Creative Web Developer" />
+  <meta property="og:description" content="I build modern, responsive, and interactive websites that combine beautiful design with powerful functionality." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🚀</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== Loading Screen ===== -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__content">
+      <div class="loader__logo">AA<span>.</span></div>
+      <div class="loader__bar"><div class="loader__progress"></div></div>
+    </div>
+  </div>
+
+  <!-- ===== Custom Cursor (desktop only) ===== -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ===== Scroll Progress Bar ===== -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ===== Background Effects ===== -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb--1"></div>
+    <div class="orb orb--2"></div>
+    <div class="orb orb--3"></div>
+  </div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <!-- ===== Navigation ===== -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#home" class="nav__logo">Amila<span>Asiri</span></a>
+
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="#home" class="nav__link active-link">Home</a></li>
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#skills" class="nav__link">Skills</a></li>
+        <li><a href="#services" class="nav__link">Services</a></li>
+        <li><a href="#projects" class="nav__link">Projects</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+          <i class="theme-toggle__icon sun">☀</i>
+          <i class="theme-toggle__icon moon">☾</i>
+        </button>
+        <a href="#" class="btn btn--small nav__cv" id="cvBtn" onclick="return false;">
+          <span>Download CV</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+        </a>
+        <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero section" id="home">
+      <div class="container hero__container grid">
+        <div class="hero__data">
+          <span class="hero__greeting reveal">👋 Welcome to my portfolio</span>
+          <h1 class="hero__title reveal">Hi, I'm <span class="gradient-text">Amila Asiri</span></h1>
+          <h2 class="hero__subtitle reveal">
+            <span id="typedText"></span><span class="typed-caret">|</span>
+          </h2>
+          <p class="hero__description reveal">
+            I build modern, responsive, and interactive websites that combine
+            beautiful design with powerful functionality.
+          </p>
+          <div class="hero__cta reveal">
+            <a href="#contact" class="btn btn--primary btn--glow">Let's Talk
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
+            </a>
+            <a href="#projects" class="btn btn--ghost">View My Work</a>
+          </div>
+          <div class="hero__socials reveal">
+            <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.05.78 2.13v3.16c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg></a>
+            <a href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM.5 8h4.9v15.5H.5zM8.5 8H13v2.1h.07c.63-1.2 2.17-2.46 4.46-2.46 4.77 0 5.65 3.14 5.65 7.22v8.64h-4.9v-7.66c0-1.83-.03-4.18-2.55-4.18-2.55 0-2.94 1.99-2.94 4.05v7.79H8.5z"/></svg></a>
+            <a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H5.9V12h2.54V9.8c0-2.5 1.5-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
+            <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.4-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg></a>
+          </div>
+        </div>
+
+        <div class="hero__img reveal">
+          <div class="hero__img-border"></div>
+          <img src="images/profile.jpg" alt="Amila Asiri — Creative Web Developer" class="tilt" />
+          <div class="hero__badge hero__badge--1">⚡ Clean Code</div>
+          <div class="hero__badge hero__badge--2">🎨 Modern UI</div>
+          <div class="hero__badge hero__badge--3">📱 Fully Responsive</div>
+        </div>
+      </div>
+
+      <a href="#about" class="hero__scroll" aria-label="Scroll down">
+        <span class="hero__scroll-mouse"><span class="hero__scroll-wheel"></span></span>
+        <span class="hero__scroll-text">Scroll Down</span>
+      </a>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="about section" id="about">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__subtitle">Get to know me</span>
+          <h2 class="section__title">About <span class="gradient-text">Me</span></h2>
+          <div class="section__divider"></div>
+        </div>
+
+        <div class="about__container grid">
+          <div class="about__img reveal">
+            <img src="images/profile.jpg" alt="About Amila Asiri" class="tilt" />
+            <div class="about__experience">
+              <span class="about__experience-num" data-count="3">0</span>
+              <span class="about__experience-label">Years of<br/>Experience</span>
+            </div>
+          </div>
+
+          <div class="about__data">
+            <h3 class="about__heading reveal">Passionate Web Developer crafting digital experiences 🚀</h3>
+            <p class="about__description reveal">
+              Hello! I'm <strong>Amila Asiri</strong>, a passionate web developer who enjoys creating
+              beautiful and functional digital experiences. I specialize in turning ideas into
+              elegant, high-performing websites that users love.
+            </p>
+            <p class="about__description reveal">
+              I believe great websites are built at the intersection of design and technology — where
+              creative problem-solving meets responsive web development and clean, maintainable code.
+            </p>
+
+            <ul class="about__list reveal">
+              <li><i>✦</i> Creative problem-solving</li>
+              <li><i>✦</i> Responsive web development</li>
+              <li><i>✦</i> Clean and maintainable code</li>
+              <li><i>✦</i> Pixel-perfect UI implementation</li>
+            </ul>
+
+            <div class="about__stats reveal">
+              <div class="stat">
+                <span class="stat__num" data-count="50">0</span><span class="stat__plus">+</span>
+                <span class="stat__label">Projects Completed</span>
+              </div>
+              <div class="stat">
+                <span class="stat__num" data-count="15">0</span><span class="stat__plus">+</span>
+                <span class="stat__label">Technologies Used</span>
+              </div>
+              <div class="stat">
+                <span class="stat__num" data-count="3">0</span><span class="stat__plus">+</span>
+                <span class="stat__label">Years of Experience</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section class="skills section" id="skills">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__subtitle">What I'm good at</span>
+          <h2 class="section__title">My <span class="gradient-text">Skills</span></h2>
+          <div class="section__divider"></div>
+        </div>
+
+        <div class="skills__container grid">
+          <div class="skills__bars reveal">
+            <!-- EDIT percentages below (style="--percent:XX") -->
+            <div class="skill">
+              <div class="skill__head"><span>HTML5</span><span class="skill__pct">95%</span></div>
+              <div class="skill__bar"><div class="skill__fill" data-percent="95"></div></div>
+            </div>
+            <div class="skill">
+              <div class="skill__head"><span>CSS3</span><span class="skill__pct">90%</span></div>
+              <div class="skill__bar"><div class="skill__fill" data-percent="90"></div></div>
+            </div>
+            <div class="skill">
+              <div class="skill__head"><span>JavaScript</span><span class="skill__pct">85%</span></div>
+              <div class="skill__bar"><div class="skill__fill" data-percent="85"></div></div>
+            </div>
+            <div class="skill">
+              <div class="skill__head"><span>Responsive Web Design</span><span class="skill__pct">92%</span></div>
+              <div class="skill__bar"><div class="skill__fill" data-percent="92"></div></div>
+            </div>
+            <div class="skill">
+              <div class="skill__head"><span>UI/UX Design</span><span class="skill__pct">80%</span></div>
+              <div class="skill__bar"><div class="skill__fill" data-percent="80"></div></div>
+            </div>
+            <div class="skill">
+              <div class="skill__head"><span>Git &amp; GitHub</span><span class="skill__pct">88%</span></div>
+              <div class="skill__bar"><div class="skill__fill" data-percent="88"></div></div>
+            </div>
+            <div class="skill">
+              <div class="skill__head"><span>Website Optimization</span><span class="skill__pct">82%</span></div>
+              <div class="skill__bar"><div class="skill__fill" data-percent="82"></div></div>
+            </div>
+          </div>
+
+          <div class="skills__cards reveal">
+            <div class="skill-card tilt">
+              <div class="skill-card__icon">🧩</div>
+              <h3>Frontend Engineering</h3>
+              <p>Semantic HTML, modern CSS layouts and interactive vanilla JavaScript.</p>
+            </div>
+            <div class="skill-card tilt">
+              <div class="skill-card__icon">🎯</div>
+              <h3>Design to Code</h3>
+              <p>Translating Figma &amp; mockups into pixel-perfect, responsive interfaces.</p>
+            </div>
+            <div class="skill-card tilt">
+              <div class="skill-card__icon">⚡</div>
+              <h3>Performance</h3>
+              <p>Fast-loading pages, optimized assets and smooth 60fps animations.</p>
+            </div>
+            <div class="skill-card tilt">
+              <div class="skill-card__icon">♿</div>
+              <h3>Accessibility</h3>
+              <p>Semantic markup, keyboard navigation and inclusive design patterns.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Services ===== -->
+    <section class="services section" id="services">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__subtitle">What I offer</span>
+          <h2 class="section__title">My <span class="gradient-text">Services</span></h2>
+          <div class="section__divider"></div>
+        </div>
+
+        <div class="services__grid grid">
+          <div class="service-card reveal tilt">
+            <div class="service-card__glow"></div>
+            <div class="service-card__icon">🌐</div>
+            <h3>Website Development</h3>
+            <p>Complete, production-ready websites built from scratch with modern standards and best practices.</p>
+          </div>
+          <div class="service-card reveal tilt">
+            <div class="service-card__glow"></div>
+            <div class="service-card__icon">📱</div>
+            <h3>Responsive Web Design</h3>
+            <p>Flawless experiences on every device — from large desktop screens to small phones.</p>
+          </div>
+          <div class="service-card reveal tilt">
+            <div class="service-card__glow"></div>
+            <div class="service-card__icon">💻</div>
+            <h3>Frontend Development</h3>
+            <p>Interactive, dynamic interfaces with clean vanilla JavaScript and elegant CSS.</p>
+          </div>
+          <div class="service-card reveal tilt">
+            <div class="service-card__glow"></div>
+            <div class="service-card__icon">🚀</div>
+            <h3>Landing Page Design</h3>
+            <p>High-converting, visually striking landing pages designed to impress and convert.</p>
+          </div>
+          <div class="service-card reveal tilt">
+            <div class="service-card__glow"></div>
+            <div class="service-card__icon">🔄</div>
+            <h3>Website Redesign</h3>
+            <p>Transform outdated websites into modern, fast and beautiful digital experiences.</p>
+          </div>
+          <div class="service-card reveal tilt">
+            <div class="service-card__glow"></div>
+            <div class="service-card__icon">🎨</div>
+            <h3>UI/UX Design</h3>
+            <p>Intuitive user interfaces and delightful experiences focused on your users.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section class="projects section" id="projects">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__subtitle">My recent work</span>
+          <h2 class="section__title">My Creative <span class="gradient-text">Projects</span></h2>
+          <div class="section__divider"></div>
+        </div>
+
+        <div class="projects__filters reveal" id="projectFilters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="business">Business</button>
+          <button class="filter-btn" data-filter="ecommerce">E-Commerce</button>
+          <button class="filter-btn" data-filter="portfolio">Portfolio</button>
+          <button class="filter-btn" data-filter="ui">UI / Dashboard</button>
+        </div>
+
+        <div class="projects__grid grid" id="projectsGrid">
+          <!-- EDIT projects below: change data-category, title, text, links -->
+          <article class="project-card reveal" data-category="business">
+            <div class="project-card__preview" style="--p1:#A855F7;--p2:#7C3AED;">
+              <span class="project-card__emoji">🏢</span>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__tag">Business</span>
+              <h3>Modern Business Website</h3>
+              <p>A sleek corporate website with smooth animations, contact forms and an elegant services showcase.</p>
+              <div class="project-card__links">
+                <a href="#" class="btn btn--mini">Live Demo ↗</a>
+                <a href="#" class="btn btn--mini btn--ghost-mini">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="ecommerce">
+            <div class="project-card__preview" style="--p1:#f472b6;--p2:#A855F7;">
+              <span class="project-card__emoji">🛒</span>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__tag">E-Commerce</span>
+              <h3>E-Commerce Website</h3>
+              <p>Fully responsive online store with product grid, cart interactions and modern checkout design.</p>
+              <div class="project-card__links">
+                <a href="#" class="btn btn--mini">Live Demo ↗</a>
+                <a href="#" class="btn btn--mini btn--ghost-mini">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="portfolio">
+            <div class="project-card__preview" style="--p1:#60a5fa;--p2:#7C3AED;">
+              <span class="project-card__emoji">👤</span>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__tag">Portfolio</span>
+              <h3>Personal Portfolio Website</h3>
+              <p>A creative personal brand site with animated hero, project gallery and dark mode support.</p>
+              <div class="project-card__links">
+                <a href="#" class="btn btn--mini">Live Demo ↗</a>
+                <a href="#" class="btn btn--mini btn--ghost-mini">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="business">
+            <div class="project-card__preview" style="--p1:#fbbf24;--p2:#f472b6;">
+              <span class="project-card__emoji">🍽️</span>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__tag">Business</span>
+              <h3>Restaurant Website</h3>
+              <p>Mouth-watering restaurant site with menu showcase, reservation section and parallax effects.</p>
+              <div class="project-card__links">
+                <a href="#" class="btn btn--mini">Live Demo ↗</a>
+                <a href="#" class="btn btn--mini btn--ghost-mini">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="ui">
+            <div class="project-card__preview" style="--p1:#34d399;--p2:#60a5fa;">
+              <span class="project-card__emoji">📊</span>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__tag">UI / Dashboard</span>
+              <h3>Dashboard UI</h3>
+              <p>Modern analytics dashboard with data cards, animated charts and a fully responsive sidebar.</p>
+              <div class="project-card__links">
+                <a href="#" class="btn btn--mini">Live Demo ↗</a>
+                <a href="#" class="btn btn--mini btn--ghost-mini">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="ui">
+            <div class="project-card__preview" style="--p1:#7C3AED;--p2:#34d399;">
+              <span class="project-card__emoji">✨</span>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__tag">Landing Page</span>
+              <h3>Landing Page Design</h3>
+              <p>A high-converting product landing page with scroll animations, pricing and testimonials.</p>
+              <div class="project-card__links">
+                <a href="#" class="btn btn--mini">Live Demo ↗</a>
+                <a href="#" class="btn btn--mini btn--ghost-mini">GitHub</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__subtitle">Get in touch</span>
+          <h2 class="section__title">Let's Work <span class="gradient-text">Together</span></h2>
+          <div class="section__divider"></div>
+        </div>
+
+        <div class="contact__container grid">
+          <div class="contact__info reveal">
+            <h3>Let's talk about your project 💬</h3>
+            <p>Have a project in mind or just want to say hi? Fill out the form or reach out directly — I usually reply within 24 hours.</p>
+
+            <div class="contact__item">
+              <div class="contact__item-icon">📧</div>
+              <div><h4>Email</h4><a href="mailto:hello@amilaasiri.dev">hello@amilaasiri.dev</a></div>
+            </div>
+            <div class="contact__item">
+              <div class="contact__item-icon">📍</div>
+              <div><h4>Location</h4><span>Colombo, Sri Lanka</span></div>
+            </div>
+            <div class="contact__item">
+              <div class="contact__item-icon">🕒</div>
+              <div><h4>Availability</h4><span>Open to freelance &amp; full-time</span></div>
+            </div>
+
+            <div class="contact__socials">
+              <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+              <a href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+              <a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
+              <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+            </div>
+          </div>
+
+          <form class="contact__form reveal" id="contactForm" novalidate>
+            <div class="form__row">
+              <div class="form__group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="John Doe" required />
+                <span class="form__error"></span>
+              </div>
+              <div class="form__group">
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" placeholder="john@example.com" required />
+                <span class="form__error"></span>
+              </div>
+            </div>
+            <div class="form__group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Project inquiry" required />
+              <span class="form__error"></span>
+            </div>
+            <div class="form__group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+              <span class="form__error"></span>
+            </div>
+            <button type="submit" class="btn btn--primary btn--glow form__submit" id="submitBtn">
+              <span>Send Message</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </button>
+            <div class="form__status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer__container grid">
+      <div class="footer__brand">
+        <a href="#home" class="nav__logo">Amila<span>Asiri</span></a>
+        <p>Creative Web Developer crafting modern, responsive and interactive websites with HTML, CSS &amp; JavaScript.</p>
+      </div>
+      <div class="footer__links">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer__links">
+        <h4>Services</h4>
+        <a href="#services">Website Development</a>
+        <a href="#services">Responsive Design</a>
+        <a href="#services">Frontend Dev</a>
+        <a href="#services">UI/UX Design</a>
+      </div>
+      <div class="footer__socials">
+        <h4>Follow Me</h4>
+        <div class="footer__social-row">
+          <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+          <a href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">IN</a>
+          <a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Amila Asiri. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ===== Back to Top ===== -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
